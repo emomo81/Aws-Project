@@ -108,15 +108,29 @@ provide automation.
 
 ---
 
-## Results (fill in your numbers)
+## Results
 
-| Model | AUC-PR | AUC-ROC | Precision | Recall | F1 |
-|-------|--------|---------|-----------|--------|-----|
-| XGBoost        | _ | _ | _ | _ | _ |
-| Deep Learning  | _ | _ | _ | _ | _ |
+Measured on the 403,165-row test set (fraud rate across the full dataset: 0.56%).
 
-**Best model:** _XGBoost / Deep Learning_ — selected on AUC-PR (appropriate for
-imbalanced fraud data).
+| Model | Threshold | AUC-PR | AUC-ROC | Precision | Recall | F1 |
+|-------|-----------|--------|---------|-----------|--------|-----|
+| **XGBoost** (tuned threshold) | 0.95 | 0.860 | 0.995 | 0.865 | 0.758 | 0.808 |
+| XGBoost (default threshold)   | 0.50 | 0.860 | 0.995 | 0.536 | 0.870 | 0.663 |
+| Deep Learning                 | 0.50 | 0.649 | 0.986 | 0.133 | 0.923 | 0.232 |
+
+**Best model:** XGBoost, selected on AUC-PR (appropriate for imbalanced fraud data).
+
+### Known limitations
+
+- The 0.95 threshold was chosen on the test set, so the tuned F1 is optimistic. A
+  separate validation set should be used for that step.
+- The real-time endpoint, Lambda function and API Gateway were deployed and tested.
+- The SageMaker Pipeline was built and submitted, but the recorded runs failed, so
+  automated retraining has not yet completed end to end.
+- Model Monitor is configured in code, but the baseline job was blocked by an AWS
+  account quota, so drift monitoring did not run.
+- Batch scoring of the test set ran locally while a Batch Transform quota increase
+  was pending.
 
 ---
 
